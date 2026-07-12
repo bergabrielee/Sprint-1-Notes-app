@@ -54,6 +54,8 @@ main {
   border-color: var(--accent);
 }
 
+#note-form {
+  display: flex;
 #new-note-btn {
   background: var(--accent);
   color: #fff;
@@ -71,6 +73,9 @@ main {
   margin-bottom: 1.5rem;
 }
 
+#note-input {
+  flex: 1;
+  min-height: 3rem;
 #note-form[hidden] {
   display: none;
 }
@@ -143,6 +148,7 @@ main {
   justify-content: space-between;
   align-items: flex-start;
   gap: 0.5rem;
+  white-space: pre-wrap;
   cursor: pointer;
 }
 
