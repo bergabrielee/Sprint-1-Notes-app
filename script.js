@@ -17,18 +17,91 @@ function saveNotes(notes) {
   localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
 }
 
+const expandedNotes = new Set();
+let editingNoteIndex = null;
+
 function renderNotes() {
   const notes = loadNotes();
   noteList.innerHTML = '';
+
+  if (notes.length === 0) {
+    const emptyState = document.createElement('li');
+    emptyState.className = 'empty-state';
+    emptyState.textContent = 'No tasks yet. Add your first one above.';
+    noteList.appendChild(emptyState);
+    return;
+  }
+
   notes.forEach((note, index) => {
     const li = document.createElement('li');
+    li.className = 'note-item';
+    li.setAttribute('aria-expanded', String(expandedNotes.has(index)));
+    li.addEventListener('click', (e) => {
+      if (e.target.closest('button, input, textarea')) return;
+      if (expandedNotes.has(index)) {
+        expandedNotes.delete(index);
+        editingNoteIndex = null;
+      } else {
+        expandedNotes.add(index);
+      }
+      renderNotes();
+    });
     const content = document.createElement('div');
+
     const title = document.createElement('strong');
+    title.className = 'note-title';
     title.textContent = note.title;
-    const text = document.createElement('span');
-    text.textContent = note.text;
     content.appendChild(title);
-    content.appendChild(text);
+
+    if (expandedNotes.has(index)) {
+      if (editingNoteIndex === index) {
+        const editTitleInput = document.createElement('input');
+        editTitleInput.type = 'text';
+        editTitleInput.value = note.title;
+        const editTextInput = document.createElement('textarea');
+        editTextInput.value = note.text;
+        const saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.textContent = 'Save';
+        saveBtn.addEventListener('click', () => {
+          const newTitle = editTitleInput.value.trim();
+          const newText = editTextInput.value.trim();
+          if (!newTitle || !newText) return;
+          const updated = loadNotes();
+          updated[index] = { title: newTitle, text: newText };
+          saveNotes(updated);
+          editingNoteIndex = null;
+          renderNotes();
+        });
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.textContent = 'Cancel';
+        cancelBtn.addEventListener('click', () => {
+          editingNoteIndex = null;
+          renderNotes();
+        });
+        const editActions = document.createElement('div');
+        editActions.className = 'form-actions';
+        editActions.appendChild(saveBtn);
+        editActions.appendChild(cancelBtn);
+        content.appendChild(editTitleInput);
+        content.appendChild(editTextInput);
+        content.appendChild(editActions);
+      } else {
+        const text = document.createElement('span');
+        text.textContent = note.text;
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.textContent = 'Edit';
+        editBtn.addEventListener('click', () => {
+          editingNoteIndex = index;
+          renderNotes();
+        });
+        content.appendChild(text);
+        content.appendChild(editBtn);
+      }
+    }
+
     const deleteBtn = document.createElement('button');
     deleteBtn.textContent = '✕';
     deleteBtn.setAttribute('aria-label', 'Delete note');
@@ -36,6 +109,8 @@ function renderNotes() {
       const updated = loadNotes();
       updated.splice(index, 1);
       saveNotes(updated);
+      expandedNotes.delete(index);
+      editingNoteIndex = null;
       renderNotes();
     });
     li.appendChild(content);
