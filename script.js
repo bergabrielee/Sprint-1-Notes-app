@@ -23,6 +23,15 @@ let editingNoteIndex = null;
 function renderNotes() {
   const notes = loadNotes();
   noteList.innerHTML = '';
+
+  if (notes.length === 0) {
+    const emptyState = document.createElement('li');
+    emptyState.className = 'empty-state';
+    emptyState.textContent = 'No tasks yet. Add your first one above.';
+    noteList.appendChild(emptyState);
+    return;
+  }
+
   notes.forEach((note, index) => {
     const li = document.createElement('li');
     li.className = 'note-item';

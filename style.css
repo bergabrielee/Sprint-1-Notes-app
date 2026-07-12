@@ -134,6 +134,13 @@ main {
   cursor: pointer;
 }
 
+#note-list li.empty-state {
+  cursor: default;
+  justify-content: center;
+  color: var(--fg);
+  opacity: 0.7;
+}
+
 #note-list li > div {
   display: flex;
   flex-direction: column;
