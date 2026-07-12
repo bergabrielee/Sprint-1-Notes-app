@@ -50,6 +50,14 @@ main {
   main {
     padding: 1rem;
   }
+
+  #theme-toggle {
+    padding: 0.5rem;
+  }
+
+  .theme-toggle-label {
+    display: none;
+  }
 }
 
 #theme-toggle {

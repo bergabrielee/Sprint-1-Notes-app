@@ -149,7 +149,9 @@ noteForm.addEventListener('submit', (e) => {
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
-  themeToggle.textContent = theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode';
+  const icon = theme === 'dark' ? '☀️' : '🌙';
+  const label = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  themeToggle.innerHTML = `<span class="theme-toggle-icon">${icon}</span><span class="theme-toggle-label">${label}</span>`;
 }
 
 function initTheme() {
