@@ -8,6 +8,7 @@ const noteList = document.getElementById('note-list');
 const themeToggle = document.getElementById('theme-toggle');
 const newNoteBtn = document.getElementById('new-note-btn');
 const cancelNoteBtn = document.getElementById('cancel-note-btn');
+const searchInput = document.getElementById('search-input');
 
 function loadNotes() {
   return JSON.parse(localStorage.getItem(NOTES_KEY) || '[]');
@@ -32,7 +33,22 @@ function renderNotes() {
     return;
   }
 
-  notes.forEach((note, index) => {
+  const query = searchInput.value.trim().toLowerCase();
+  const visibleNotes = query
+    ? notes
+        .map((note, index) => ({ note, index }))
+        .filter(({ note }) => note.title.toLowerCase().includes(query) || note.text.toLowerCase().includes(query))
+    : notes.map((note, index) => ({ note, index }));
+
+  if (visibleNotes.length === 0) {
+    const emptyState = document.createElement('li');
+    emptyState.className = 'empty-state';
+    emptyState.textContent = 'No notes match your search.';
+    noteList.appendChild(emptyState);
+    return;
+  }
+
+  visibleNotes.forEach(({ note, index }) => {
     const li = document.createElement('li');
     li.className = 'note-item';
     li.setAttribute('aria-expanded', String(expandedNotes.has(index)));
@@ -133,6 +149,7 @@ function closeNoteForm() {
 
 newNoteBtn.addEventListener('click', openNoteForm);
 cancelNoteBtn.addEventListener('click', closeNoteForm);
+searchInput.addEventListener('input', renderNotes);
 
 noteForm.addEventListener('submit', (e) => {
   e.preventDefault();
