@@ -41,9 +41,10 @@ body {
 }
 
 header {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   flex-wrap: wrap;
   gap: 0.5rem;
   padding: 1.25rem 2rem;
@@ -52,6 +53,9 @@ header {
 }
 
 header h1 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   font-size: 1.375rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -245,14 +249,15 @@ textarea:focus-visible {
   cursor: default;
   justify-content: center;
   color: var(--fg-muted);
-  border-style: dashed;
+  background: none;
+  border: none;
   box-shadow: none;
   padding: 2rem 1rem;
 }
 
 #note-list li.empty-state:hover {
   box-shadow: none;
-  border-color: var(--border);
+  border-color: transparent;
 }
 
 #note-list li > div {
