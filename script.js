@@ -2,9 +2,6 @@ const NOTES_KEY = 'notes-app.notes';
 const THEME_KEY = 'notes-app.theme';
 
 const noteForm = document.getElementById('note-form');
-const noteInput = document.getElementById('note-input');
-const noteList = document.getElementById('note-list');
-const themeToggle = document.getElementById('theme-toggle');
 const noteTitleInput = document.getElementById('note-title-input');
 const noteInput = document.getElementById('note-input');
 const noteList = document.getElementById('note-list');
@@ -21,13 +18,6 @@ function saveNotes(notes) {
   localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
 }
 
-function renderNotes() {
-  const notes = loadNotes();
-  noteList.innerHTML = '';
-  notes.forEach((text, index) => {
-    const li = document.createElement('li');
-    const span = document.createElement('span');
-    span.textContent = text;
 const expandedNotes = new Set();
 let editingNoteIndex = null;
 
@@ -118,7 +108,6 @@ function renderNotes() {
         text.textContent = note.text;
         const editBtn = document.createElement('button');
         editBtn.type = 'button';
-        editBtn.className = 'note-edit-btn';
         editBtn.textContent = 'Edit';
         editBtn.addEventListener('click', () => {
           editingNoteIndex = index;
@@ -130,16 +119,12 @@ function renderNotes() {
     }
 
     const deleteBtn = document.createElement('button');
-    deleteBtn.className = 'note-delete-btn';
     deleteBtn.textContent = '✕';
     deleteBtn.setAttribute('aria-label', 'Delete note');
     deleteBtn.addEventListener('click', () => {
       const updated = loadNotes();
       updated.splice(index, 1);
       saveNotes(updated);
-      renderNotes();
-    });
-    li.appendChild(span);
       expandedNotes.delete(index);
       editingNoteIndex = null;
       renderNotes();
@@ -150,14 +135,6 @@ function renderNotes() {
   });
 }
 
-noteForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const text = noteInput.value.trim();
-  if (!text) return;
-  const notes = loadNotes();
-  notes.push(text);
-  saveNotes(notes);
-  noteInput.value = '';
 function openNoteForm() {
   noteForm.hidden = false;
   newNoteBtn.hidden = true;
@@ -189,9 +166,7 @@ noteForm.addEventListener('submit', (e) => {
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
-  const icon = theme === 'dark' ? '☀️' : '🌙';
-  const label = theme === 'dark' ? 'Light mode' : 'Dark mode';
-  themeToggle.innerHTML = `<span class="theme-toggle-icon">${icon}</span><span class="theme-toggle-label">${label}</span>`;
+  themeToggle.textContent = theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode';
 }
 
 function initTheme() {
