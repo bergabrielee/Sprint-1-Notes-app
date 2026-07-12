@@ -27,19 +27,11 @@ body {
 }
 
 header {
-  position: relative;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   padding: 1rem 1.5rem;
   border-bottom: 1px solid var(--border);
-}
-
-header h1 {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
 }
 
 main {
@@ -62,21 +54,53 @@ main {
   border-color: var(--accent);
 }
 
+#new-note-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+}
+
 #note-form {
   display: flex;
+  flex-direction: column;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
 }
 
+#note-form[hidden] {
+  display: none;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#cancel-note-btn {
+  background: var(--card-bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+#note-title-input,
 #note-input {
-  flex: 1;
-  min-height: 3rem;
   padding: 0.5rem;
   border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--card-bg);
   color: var(--fg);
   font-family: inherit;
+}
+
+#note-input {
+  min-height: 3rem;
   resize: vertical;
 }
 
@@ -87,6 +111,18 @@ main {
   border-radius: 6px;
   padding: 0.5rem 1rem;
   cursor: pointer;
+}
+
+#search-input {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--fg);
+  font-family: inherit;
 }
 
 #note-list {
@@ -107,7 +143,22 @@ main {
   justify-content: space-between;
   align-items: flex-start;
   gap: 0.5rem;
+  cursor: pointer;
+}
+
+#note-list li.empty-state {
+  cursor: default;
+  justify-content: center;
+  color: var(--fg);
+  opacity: 0.7;
+}
+
+#note-list li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
   white-space: pre-wrap;
+  flex: 1;
 }
 
 #note-list button {
@@ -121,4 +172,39 @@ main {
 
 #note-list button:hover {
   opacity: 1;
+}
+
+.note-title {
+  font-size: 1rem;
+}
+
+#note-list li > div > input[type="text"],
+#note-list li > div > textarea {
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: inherit;
+  width: 100%;
+  cursor: auto;
+}
+
+#note-list li > div > textarea {
+  min-height: 3rem;
+  resize: vertical;
+}
+
+#note-list li .form-actions button {
+  opacity: 1;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+}
+
+#note-list li .form-actions button:first-child {
+  background: var(--accent);
+  color: #fff;
+  border: none;
 }
