@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Notes</h1>
+    <button id="theme-toggle" aria-pressed="false" title="Toggle dark mode">🌙 Dark mode</button>
+  </header>
+
+  <main>
+    <form id="note-form">
+      <textarea id="note-input" placeholder="Write a note..." required></textarea>
+      <button type="submit">Add note</button>
+    </form>
+    <ul id="note-list"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
