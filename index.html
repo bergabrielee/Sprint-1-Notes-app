@@ -17,6 +17,16 @@
       <textarea id="note-input" placeholder="Write a note..." required></textarea>
       <button type="submit">Add note</button>
     </form>
+    <button id="new-note-btn">+ New note</button>
+    <form id="note-form" hidden>
+      <input id="note-title-input" type="text" placeholder="Title" required>
+      <textarea id="note-input" placeholder="Write a note..." required></textarea>
+      <div class="form-actions">
+        <button type="submit">Add note</button>
+        <button type="button" id="cancel-note-btn">Cancel</button>
+      </div>
+    </form>
+    <input id="search-input" type="search" placeholder="Search notes...">
     <ul id="note-list"></ul>
   </main>
 
